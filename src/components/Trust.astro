@@ -1,0 +1,72 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { equipment, equipmentMore } from "../data/slim";
+---
+<section id="dovira" class="trust" aria-labelledby="trust-title">
+  <div class="container">
+    <div class="trust__title" data-reveal><h2 id="trust-title" class="h2">Ліцензія та обладнання</h2></div>
+    <div class="trust__grid">
+      <div class="trust__facts" data-reveal>
+        <p class="trust__no">№ 1852</p>
+        <dl class="trust__list">
+          <div><dt>Ліцензія МОЗ України</dt><dd>Витяг з Ліцензійного реєстру МОЗ: наказ № 1852 від 08.12.2025. Хірургічна дерматологія, акушерство і гінекологія, дерматовенерологія.</dd></div>
+          <div><dt>Сертифікат МОЗ</dt><dd>Медичний центр першої категорії, сертифікат № 013930 від 27.12.2018.</dd></div>
+          <div><dt>З 2010 року</dt><dd>Починали з класичної косметології та LPG-ендермології; тепер — чотири філії в Києві.</dd></div>
+        </dl>
+      </div>
+      <figure class="trust__doc">
+        <img src="img/licence-400.webp" srcset="img/licence-400.webp 400w, img/licence-640.webp 640w" sizes="(min-width: 1024px) 36vw, 90vw"
+          width="640" height="707" alt="Витяг з Ліцензійного реєстру МОЗ України для центру Slim" loading="lazy" decoding="async" />
+        <figcaption>Витяг з Ліцензійного реєстру МОЗ</figcaption>
+      </figure>
+    </div>
+
+    <div class="trust__eq" data-reveal>
+      <h3 class="trust__eq-title">Обладнання</h3>
+      <table>
+        <thead><tr><th scope="col">Апарат</th><th scope="col">Країна</th><th scope="col">Для чого</th></tr></thead>
+        <tbody>
+          {equipment.map((e) => (
+            <tr><th scope="row">{e.name}</th><td>{e.country || "—"}</td><td>{e.use}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="trust__more muted">{equipmentMore} <FutureLink>Усе обладнання</FutureLink></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust { padding-block: var(--section); border-top: 1px solid var(--color-line); }
+  .trust__title { margin-bottom: var(--s-4); }
+  .trust__grid { display: grid; gap: var(--s-5); }
+  .trust__no { font: 800 1em var(--font-display); font-size: var(--fs-xxl); letter-spacing: -0.03em; line-height: 1; color: var(--color-accent-deep); }
+  .trust__list { margin: var(--s-4) 0 0; display: grid; }
+  .trust__list div { padding-block: var(--s-2); border-top: 1px solid var(--color-line); }
+  .trust__list dt { font-weight: 600; }
+  .trust__list dd { margin: .25rem 0 0; color: var(--color-muted); max-width: 52ch; }
+  .trust__doc { margin: 0; max-width: 440px; }
+  .trust__doc img { width: 100%; height: auto; border: 1px solid var(--color-line); background: var(--color-bg); padding: .75rem; border-radius: var(--radius); }
+  .trust__doc figcaption { margin-top: .75rem; font-size: var(--fs-s); color: var(--color-muted); }
+
+  .trust__eq { margin-top: var(--s-6); }
+  .trust__eq-title { font: 800 1em var(--font-display); font-size: var(--fs-l); margin-bottom: var(--s-2); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-m); }
+  th, td { text-align: left; vertical-align: top; padding: .875rem 1rem .875rem 0; border-bottom: 1px solid var(--color-line); }
+  thead th { font-size: var(--fs-s); font-weight: 600; color: var(--color-muted); border-bottom-color: var(--color-text); }
+  tbody th { font-weight: 600; }
+  td { color: var(--color-muted); }
+  .trust__more { margin-top: var(--s-3); font-size: var(--fs-s); }
+  .trust__more :global(.future-link) { margin-left: .5rem; color: var(--color-text); }
+
+  @media (max-width: 639px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tr { display: grid; grid-template-columns: 1fr auto; padding-block: .75rem; border-bottom: 1px solid var(--color-line); }
+    th, td { padding: 0; border: 0; }
+    tbody td:last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .trust__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-6); align-items: start; }
+    .trust__doc { justify-self: end; }
+  }
+</style>

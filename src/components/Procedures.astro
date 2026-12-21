@@ -1,0 +1,79 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { procedures } from "../data/slim";
+const srcset = (n: string) => `img/${n}-480.webp 480w, img/${n}-720.webp 720w, img/${n}-1024.webp 1024w`;
+---
+<section id="proceduri" class="proc" aria-labelledby="proc-title">
+  <div class="container">
+    <div class="proc__head" data-reveal>
+      <h2 id="proc-title" class="h2">Популярні процедури</h2>
+      <p class="muted">Апарат і країна виробника — поруч із назвою процедури.</p>
+    </div>
+    <div class="proc__grid" data-proc>
+      {procedures.map((p, i) => (
+        <article class:list={["proc__item", { "is-on": i === 0 }]} data-proc-item={p.id}>
+          <h3 class="proc__title">
+            <button type="button" class="proc__btn" aria-pressed={i === 0 ? "true" : "false"} aria-controls={`proc-fig-${p.id}`}>{p.title}</button>
+          </h3>
+          <p class="proc__device">{p.device}</p>
+          <p class="proc__fact">{p.fact}</p>
+          <FutureLink class="proc__more">Детальніше про процедуру</FutureLink>
+          <figure class="proc__fig" id={`proc-fig-${p.id}`}>
+            <img src={`img/${p.img}-720.webp`} srcset={srcset(p.img)} sizes="(min-width: 1024px) 58vw, 100vw"
+              width="1024" height="640" alt={p.alt} loading="lazy" decoding="async" />
+            <figcaption>{p.title} · {p.device}</figcaption>
+          </figure>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .proc { padding-block: var(--section); }
+  .proc__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .proc__head p { max-width: 44ch; }
+  .proc__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .proc__item { display: grid; gap: .5rem; }
+  .proc__title { font: 800 1em var(--font-display); font-size: clamp(1.375rem, 0.9rem + 2.4vw, 2.25rem); text-wrap: balance; letter-spacing: -0.02em; line-height: 1.08; }
+  .proc__btn { all: unset; cursor: default; }
+  .proc__device { font-weight: 600; font-size: var(--fs-l); color: var(--color-accent-deep); }
+  .proc__fact { color: var(--color-muted); }
+  .proc__item :global(.proc__more) { width: fit-content; min-height: var(--tap); color: var(--color-muted); }
+  .proc__fig { margin: var(--s-2) 0 0; order: -1; }
+  .proc__fig img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); background: var(--color-well); }
+  .proc__fig figcaption { display: none; }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .proc__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
+    .proc__title { font-size: 1.5rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .proc__head { grid-template-columns: 5fr 7fr; align-items: end; column-gap: var(--gap); }
+    .proc__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-rows: auto; column-gap: var(--s-5); row-gap: 0; align-items: start; }
+    .proc__item { display: contents; }
+    .proc__title, .proc__device, .proc__fact { grid-column: 1; }
+    .proc__item :global(.proc__more) { display: none; }
+    .proc__title { padding-top: var(--s-3); border-top: 1px solid var(--color-line); font-size: clamp(1.625rem, 0.2rem + 2.6vw, 2.75rem); white-space: nowrap; }
+    .proc__item:first-child .proc__title { border-top: 0; padding-top: 0; }
+    .proc__device { font-size: var(--fs-m); }
+    .proc__fact { padding-bottom: var(--s-3); font-size: var(--fs-s); }
+    .proc__btn { cursor: pointer; color: var(--color-muted); transition: color var(--dur-fast) var(--ease-out); position: relative; }
+    .proc__btn:hover, .proc__btn[aria-pressed="true"] { color: var(--color-text); }
+    .proc__btn:focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: 4px; border-radius: 2px; }
+    .proc__btn::before { content: ""; position: absolute; left: -1.25rem; top: .15em; bottom: .15em; width: var(--rail); border-radius: 2px; background: var(--color-accent); transform: scaleY(0); transition: transform var(--dur-mid) var(--ease-out); }
+    .proc__btn[aria-pressed="true"]::before { transform: scaleY(1); }
+    .proc__fig { grid-column: 2; grid-row: 1 / span 12; margin: 0; opacity: 0; visibility: hidden; transition: opacity 280ms var(--ease-out), visibility 0s linear 280ms; }
+    .proc__item.is-on .proc__fig { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .proc__fig figcaption { display: block; margin-top: .75rem; font-size: var(--fs-s); color: var(--color-muted); }
+    .proc__device, .proc__fact { color: var(--color-muted); }
+    .proc__item.is-on .proc__device { color: var(--color-accent-deep); }
+  }
+  /* without JS on desktop the switcher cannot work: keep the stacked list */
+  @media (min-width: 1024px) {
+    :global(html:not(.js)) .proc__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--s-5); }
+    :global(html:not(.js)) .proc__item { display: grid; }
+    :global(html:not(.js)) .proc__fig { grid-column: auto; grid-row: auto; opacity: 1; visibility: visible; position: static; }
+  }
+</style>

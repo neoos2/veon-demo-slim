@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Procedures from "../components/Procedures.astro";
+import Directions from "../components/Directions.astro";
+import Discounts from "../components/Discounts.astro";
+import Team from "../components/Team.astro";
+import Trust from "../components/Trust.astro";
+import Branches from "../components/Branches.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { branches, socials, EMAIL } from "../data/slim";
+
+const H1 = "Естетична медицина Slim у чотирьох районах Києва";
+const title = "Косметологія Slim у Києві — Оболонь, Позняки, Голосіїво, Виноградар";
+const description = "Лазерна, апаратна та ін’єкційна косметологія, дерматологія й подологія Slim у чотирьох районах Києва. Щодня 10:00–21:00. Оберіть філію й подзвоніть.";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Slim — центр естетичної медицини",
+  email: EMAIL,
+  foundingDate: "2010",
+  areaServed: "Київ",
+  medicalSpecialty: ["Dermatology", "Gynecologic", "Podiatric"],
+  sameAs: socials.map((s) => s.url),
+  department: branches.map((b) => ({
+    "@type": "MedicalClinic",
+    name: `Slim ${b.name}`,
+    telephone: b.tel,
+    openingHours: "Mo-Su 10:00-21:00",
+    address: { "@type": "PostalAddress", streetAddress: b.street, addressLocality: "Київ", addressCountry: "UA" },
+  })),
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="R-003">
+  <script slot="head" type="application/ld+json" is:inline data-rec="R-005,SE-R002" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero h1={H1} />
+  <Procedures />
+  <Directions />
+  <Discounts />
+  <Team />
+  <Trust />
+  <Branches />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+<script src="../scripts/app.ts"></script>

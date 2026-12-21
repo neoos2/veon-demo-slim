@@ -1,0 +1,55 @@
+---
+import Icon from "./Icon.astro";
+import { branches, mapUrl, HOURS, POWER, TELEGRAM, socials } from "../data/slim";
+---
+<section id="filii" class="fil on-plum" aria-labelledby="fil-title">
+  <div class="container">
+    <div class="fil__head" data-reveal>
+      <h2 id="fil-title" class="h2">Чотири філії Slim</h2>
+      <p class="fil__hours"><span>{HOURS}</span><span class="fil__dot" aria-hidden="true">·</span><span>{POWER}</span></p>
+    </div>
+    <ul class="fil__grid" data-reveal>
+      {branches.map((b) => (
+        <li class="fil__item" data-branch={b.id}>
+          <h3 class="fil__name">{b.name}</h3>
+          <p class="fil__street">Київ, {b.street}</p>
+          <a class="btn btn--paper fil__tel num" href={`tel:${b.tel}`}><Icon name="phone" />{b.phone}</a>
+          <a class="fil__route" href={mapUrl(b)} rel="noopener" target="_blank"><Icon name="route" />Маршрут<span class="visually-hidden"> до філії {b.name} (Google Maps, нова вкладка)</span></a>
+        </li>
+      ))}
+    </ul>
+    <div class="fil__social">
+      <a class="fil__tg" href={TELEGRAM} rel="noopener"><Icon name="telegram" />Telegram</a>
+      <ul>
+        {socials.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fil { background: var(--color-accent); color: var(--color-bg); padding-block: var(--section); }
+  .fil__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .fil__hours { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: var(--fs-l); }
+  .fil__grid { display: grid; gap: var(--s-4); }
+  .fil__item { position: relative; display: grid; align-content: start; gap: .75rem; padding-left: 1.25rem; }
+  .fil__item::before { content: ""; position: absolute; left: 0; top: .2rem; bottom: .2rem; width: var(--rail); background: var(--color-lilac); transform: scaleX(.25); transform-origin: left; transition: transform var(--dur-mid) var(--ease-out); }
+  .fil__item.is-chosen::before { transform: none; background: var(--color-bg); }
+  .fil__name { font: 800 1em var(--font-display); font-size: var(--fs-xl); letter-spacing: -0.02em; line-height: 1.05; }
+  .fil__street { min-height: 3.1em; }
+  .fil__tel { justify-self: start; }
+  .fil__route { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); width: fit-content; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; transition: text-decoration-color var(--dur-fast) var(--ease-out); }
+  .fil__route:hover { text-decoration-color: var(--color-lilac); text-decoration-thickness: 2px; }
+  .fil__route :global(svg) { width: 20px; height: 20px; }
+  .fil__social { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--color-lilac); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem var(--s-4); }
+  .fil__social ul { display: flex; flex-wrap: wrap; gap: .25rem var(--s-3); }
+  .fil__social a { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--tap); font-weight: 600; text-decoration: none; }
+  .fil__social a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .fil__social :global(svg) { width: 20px; height: 20px; }
+  @media (min-width: 640px) {
+    .fil__grid { grid-template-columns: 1fr 1fr; column-gap: var(--gap); row-gap: var(--s-5); }
+  }
+  @media (min-width: 1100px) {
+    .fil__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

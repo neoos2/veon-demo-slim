@@ -1,0 +1,60 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { directions, singles } from "../data/slim";
+const plural = (n: number) => (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "процедури" : n % 10 === 1 && n % 100 !== 11 ? "процедура" : "процедур");
+---
+<section id="napryamy" class="dir" aria-labelledby="dir-title">
+  <div class="container">
+    <div class="dir__head" data-reveal>
+      <h2 id="dir-title" class="h2">Усі напрями</h2>
+      <p class="muted">Близько сотні процедур у десяти напрямах і семи окремих послугах. Сторінки напрямів з’являться в повній версії сайту.</p>
+    </div>
+    <ul class="dir__list" data-reveal>
+      {directions.map((d) => (
+        <li class="dir__row">
+          <h3 class="dir__name"><FutureLink>{d.name}</FutureLink></h3>
+          <span class="dir__count" data-v={`${d.count} ${plural(d.count)}`}></span>
+          <p class="dir__ex">{d.ex}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="dir__singles" data-reveal>
+      <p class="dir__label">Окремо:</p>
+      <ul>
+        {singles.map((s) => <li><FutureLink>{s}</FutureLink></li>)}
+      </ul>
+    </div>
+    <div class="dir__cta">
+      <p>Не знайшли свою процедуру? Адміністратор філії підкаже, де й коли її роблять.</p>
+      <a class="btn btn--plum" href="#top" data-book>Записатися</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dir { padding-block: var(--section); border-top: 1px solid var(--color-line); }
+  .dir__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .dir__head p { max-width: 52ch; }
+  .dir__list { display: grid; border-top: 1px solid var(--color-text); }
+  .dir__row { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-2); row-gap: .25rem; padding-block: var(--s-2); border-bottom: 1px solid var(--color-line); }
+  .dir__name { font: 800 1em var(--font-display); font-size: var(--fs-l); letter-spacing: -0.01em; line-height: 1.2; }
+  .dir__name :global(.future-link) { text-decoration-color: transparent; transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out); }
+  .dir__name :global(.future-link:hover), .dir__name :global(.future-link:focus-visible) { color: var(--color-accent-deep); text-decoration-color: currentColor; }
+  .dir__count { font-size: var(--fs-s); color: var(--color-accent-deep); font-weight: 600; white-space: nowrap; align-self: baseline; }
+  .dir__ex { grid-column: 1 / -1; font-size: var(--fs-s); color: var(--color-muted); }
+  .dir__singles { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.25rem; }
+  .dir__label { font-weight: 600; }
+  .dir__singles ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .dir__singles li { min-height: 40px; display: flex; align-items: center; }
+  .dir__cta { margin-top: var(--s-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--color-line); }
+  .dir__cta p { max-width: 48ch; }
+
+  @media (min-width: 768px) {
+    .dir__list { grid-template-columns: 1fr 1fr; column-gap: var(--s-5); border-top: 0; }
+    .dir__row:nth-child(-n + 2) { border-top: 1px solid var(--color-text); }
+  }
+  @media (min-width: 1024px) {
+    .dir__head { grid-template-columns: 5fr 7fr; column-gap: var(--gap); align-items: end; }
+    .dir__name { font-size: 1.5rem; }
+  }
+</style>

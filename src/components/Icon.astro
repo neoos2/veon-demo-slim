@@ -1,0 +1,14 @@
+---
+// Line icons 1.5 px, functional only.
+interface Props { name: "phone" | "telegram" | "route" | "prev" | "next" | "menu" | "close"; }
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === "phone" && <path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5Z" />}
+  {name === "telegram" && <path d="M21 4 3 11l6 2.2M21 4l-3 16-7.5-5.5M21 4 9 13.2m0 0V19l3.2-3.6" />}
+  {name === "route" && <><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></>}
+  {name === "prev" && <path d="M15 5 8 12l7 7" />}
+  {name === "next" && <path d="m9 5 7 7-7 7" />}
+  {name === "menu" && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {name === "close" && <path d="M6 6l12 12M18 6 6 18" />}
+</svg>

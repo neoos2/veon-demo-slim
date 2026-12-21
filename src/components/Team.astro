@@ -1,0 +1,88 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { teams } from "../data/slim";
+const total = teams.reduce((n, t) => n + t.people.length, 0);
+---
+<section id="fakhivtsi" class="team" aria-labelledby="team-title">
+  <div class="container">
+    <div class="team__head" data-reveal>
+      <h2 id="team-title" class="h2">Фахівці Slim</h2>
+      <p class="muted">{total} фахівців: лікарі дерматологи-косметологи, акушер-гінеколог, лазерні спеціалісти, подологи й масажисти. Ім’я та спеціальність — як на сторінці клініки.</p>
+    </div>
+
+    <div class="team__bar">
+      <div class="team__tabs" role="tablist" aria-label="Профіль фахівця" data-tabs>
+        {teams.map((t, i) => (
+          <button type="button" role="tab" class="team__tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+            {t.label} <span class="team__n" data-v={String(t.people.length)}></span>
+          </button>
+        ))}
+        <span class="team__ink" aria-hidden="true"></span>
+      </div>
+      <div class="team__nav">
+        <button type="button" class="team__arrow" data-dir="-1" aria-label="Попередні фахівці"><Icon name="prev" /></button>
+        <button type="button" class="team__arrow" data-dir="1" aria-label="Наступні фахівці"><Icon name="next" /></button>
+      </div>
+    </div>
+
+    {teams.map((t, i) => (
+      <div class="team__panel" id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} data-panel-idx={i}>
+        <p class="team__group">{t.label}</p>
+        <ul class="team__track">
+          {t.people.map((p) => (
+            <li class="team__card">
+              <img src={`img/p-${p.id}-240.webp`} srcset={`img/p-${p.id}-240.webp 240w, img/p-${p.id}-400.webp 400w`} sizes="(min-width: 768px) 260px, 62vw"
+                width="400" height="600" alt={`${p.name}, ${p.role.toLowerCase()}`} loading="lazy" decoding="async" />
+              <h3 class="team__name">{p.name}</h3>
+              <p class="team__role">{p.role}</p>
+              <FutureLink class="team__more">Детальніше</FutureLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p class="team__foot">У якій філії приймає кожен фахівець — уточнюйте в адміністратора. <a class="link" href="#top" data-book>Записатися</a></p>
+  </div>
+</section>
+
+<style>
+  .team { padding-block: var(--section); }
+  .team__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .team__head p { max-width: 56ch; }
+  .team__bar { display: none; }
+  .team__group { font: 800 1em var(--font-display); font-size: var(--fs-l); margin: var(--s-4) 0 var(--s-2); }
+  .team__track { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3) var(--gap); }
+  .team__card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius); background: var(--color-well); }
+  .team__name { margin-top: .75rem; font: 800 1em var(--font-display); font-size: var(--fs-l); letter-spacing: -0.01em; line-height: 1.2; }
+  .team__role { font-size: var(--fs-s); color: var(--color-muted); }
+  .team__card :global(.team__more) { margin-top: .25rem; font-size: var(--fs-s); color: var(--color-muted); min-height: 40px; }
+  .team__foot { margin-top: var(--s-4); color: var(--color-muted); }
+  .team__foot .link { margin-left: .5rem; font-weight: 600; }
+
+  /* with JS: tabs and one scrolling strip */
+  :global(.js) .team__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-2); border-bottom: 1px solid var(--color-line); margin-bottom: var(--s-3); }
+  .team__tabs { position: relative; display: flex; gap: var(--s-3); overflow-x: auto; scrollbar-width: none; }
+  .team__tabs::-webkit-scrollbar { display: none; }
+  .team__tab { flex: none; min-height: var(--tap); padding: 0; background: none; border: 0; cursor: pointer; font-weight: 600; color: var(--color-muted); white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
+  .team__tab:hover, .team__tab[aria-selected="true"] { color: var(--color-text); }
+  .team__n { color: var(--color-accent-deep); margin-left: .15rem; }
+  .team__ink { position: absolute; left: 0; bottom: 0; height: 3px; width: 100px; background: var(--color-accent); transform-origin: left; transform: translateX(var(--ink-x, 0px)) scaleX(var(--ink-s, 0)); transition: transform var(--dur-mid) var(--ease-out); }
+  .team__nav { display: none; gap: .5rem; padding-bottom: .5rem; }
+  .team__arrow { display: grid; place-items: center; width: var(--tap); height: var(--tap); border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-bg); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  .team__arrow:hover:not(:disabled) { border-color: var(--color-accent-deep); background: var(--color-well); }
+  .team__arrow:disabled { opacity: .4; cursor: default; }
+  :global(.js) .team__group { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+  :global(.js) .team__panel:not(.is-on) { display: none; }
+  :global(.js) .team__track { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-bottom: var(--s-2); overscroll-behavior-x: contain; }
+  :global(.js) .team__card { flex: 0 0 clamp(190px, 62vw, 260px); scroll-snap-align: start; }
+  @media (min-width: 768px) {
+    :global(.js) .team__nav { display: flex; }
+  }
+  @media (min-width: 1024px) {
+    .team__head { grid-template-columns: 5fr 7fr; column-gap: var(--gap); align-items: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .team__track { scroll-behavior: auto; }
+  }
+</style>

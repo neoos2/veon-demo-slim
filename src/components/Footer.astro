@@ -1,0 +1,48 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { EMAIL, socials } from "../data/slim";
+const future = ["Ціни", "Акції", "Відгуки", "Фото до і після", "Обладнання", "Блог", "Контакти"];
+const legal = ["Політика конфіденційності", "Правила сайту"];
+---
+<footer class="ftr">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <a href="#top" class="ftr__logo" aria-label="Slim — на початок сторінки"><img src="logo.svg" alt="" width="200" height="50" loading="lazy" /></a>
+      <p class="muted">Ліцензія МОЗ України: наказ № 1852 від 08.12.2025. Медичний центр першої категорії, сертифікат № 013930.</p>
+    </div>
+    <nav class="ftr__col" aria-label="Розділи сайту">
+      <p class="ftr__label">Розділи</p>
+      <ul>{future.map((f) => <li><FutureLink>{f}</FutureLink></li>)}</ul>
+    </nav>
+    <div class="ftr__col">
+      <p class="ftr__label">Зв’язок</p>
+      <ul>
+        <li><a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        {socials.map((s) => <li><a class="link" href={s.url} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container ftr__base">
+    <p>© Slim, центр естетичної медицини. Київ, з 2010 року.</p>
+    <ul>{legal.map((l) => <li><FutureLink>{l}</FutureLink></li>)}</ul>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding-block: var(--s-5) var(--s-4); border-top: 1px solid var(--color-line); font-size: var(--fs-s); }
+  .ftr__grid { display: grid; gap: var(--s-4); }
+  .ftr__logo { display: block; width: 140px; margin-bottom: var(--s-2); }
+  .ftr__brand p { max-width: 40ch; }
+  .ftr__label { font-weight: 600; margin-bottom: .5rem; }
+  .ftr__col ul { display: grid; gap: 0; }
+  .ftr__col li { min-height: 40px; display: flex; align-items: center; }
+  .ftr__base { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--color-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem var(--s-3); color: var(--color-muted); }
+  .ftr__base ul { display: flex; flex-wrap: wrap; gap: .25rem var(--s-3); }
+  .ftr__base li { min-height: 40px; display: flex; align-items: center; }
+  @media (min-width: 768px) {
+    .ftr__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-5); }
+  }
+  @media (max-width: 767px) {
+    .ftr { padding-bottom: calc(var(--s-4) + 72px); }
+  }
+</style>
